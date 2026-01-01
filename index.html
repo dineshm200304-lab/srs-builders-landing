@@ -6,7 +6,7 @@
     <title>SRS Builders | Engineer-Led Home Construction</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
         :root {
@@ -59,19 +59,23 @@
     <nav class="fixed w-full z-50 bg-navy/95 backdrop-blur-sm border-b border-slate-800 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo Section -->
-                <div class="flex items-center">
-                    <img 
-                        src="image-removebg-preview (4).png" 
-                        alt="SRS Builders Logo" 
-                        class="h-10 md:h-12 w-auto mr-3 object-contain"
-                    >
-                    <span class="font-bold text-lg md:text-xl tracking-tight text-light block">SRS <span class="text-gold">Builders</span></span>
-                </div>
+                <!-- Logo Section (Built with Code - No Image File Needed) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <!-- Icon/Symbol -->
+                    <div class="h-10 w-10 border-2 border-gold rounded flex items-center justify-center relative bg-navy-light group-hover:bg-navy transition-colors">
+                        <span class="font-serif font-black text-gold text-xl">S</span>
+                    </div>
+                    <!-- Text Logo -->
+                    <div class="flex flex-col justify-center">
+                        <span class="font-serif font-black text-2xl text-gold leading-none tracking-tight">SRS</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-light font-semibold">Builders</span>
+                    </div>
+                </a>
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex space-x-8">
                     <a href="#pain" class="text-muted hover:text-gold font-medium transition">Why Us</a>
+                    <a href="#projects" class="text-muted hover:text-gold font-medium transition">Projects</a>
                     <a href="#process" class="text-muted hover:text-gold font-medium transition">Process</a>
                     <a href="#calculator" class="text-muted hover:text-gold font-medium transition">Cost Calculator</a>
                     <a href="#reviews" class="text-muted hover:text-gold font-medium transition">Reviews</a>
@@ -97,6 +101,7 @@
         <div id="mobile-menu" class="hidden md:hidden bg-navy border-b border-slate-800 shadow-xl absolute w-full top-20 left-0 z-40">
             <div class="px-4 pt-4 pb-6 space-y-4 flex flex-col">
                 <a href="#pain" class="text-muted hover:text-gold font-medium text-lg py-2 border-b border-slate-800" onclick="toggleMenu()">Why Us</a>
+                <a href="#projects" class="text-muted hover:text-gold font-medium text-lg py-2 border-b border-slate-800" onclick="toggleMenu()">Projects</a>
                 <a href="#process" class="text-muted hover:text-gold font-medium text-lg py-2 border-b border-slate-800" onclick="toggleMenu()">Process</a>
                 <a href="#calculator" class="text-muted hover:text-gold font-medium text-lg py-2 border-b border-slate-800" onclick="toggleMenu()">Cost Calculator</a>
                 <a href="#reviews" class="text-muted hover:text-gold font-medium text-lg py-2 border-b border-slate-800" onclick="toggleMenu()">Reviews</a>
@@ -119,7 +124,7 @@
                         Get 100% Certainty on Your Dream Home <span class="text-gold">Before You Spend a Single Rupee.</span>
                     </h1>
                     <p class="text-base md:text-lg text-muted leading-relaxed">
-                        We believe in a <strong>"No Sales First"</strong> approach. If you own land in Karaikudi or Tamil Nadu, get unbiased guidance from an expert engineer right on your site—before we ever discuss a contract.
+                        We believe in a <strong>"No Sales First"</strong> approach. If you own land in <strong>Karaikudi, Madurai, Trichy, or Coimbatore</strong>, get unbiased guidance from an expert engineer right on your site—before we ever discuss a contract.
                     </p>
                     
                     <ul class="space-y-4 text-base md:text-lg font-medium text-light check-list">
@@ -137,7 +142,7 @@
                     </div>
                 </div>
                 
-                <!-- Visual Context (Mobile: Hidden to save scroll space, Tablet/Desktop: Visible) -->
+                <!-- Visual Context -->
                 <div class="hidden lg:block relative">
                     <div class="absolute -inset-1 bg-gradient-to-r from-gold to-navy-light rounded-2xl blur opacity-30"></div>
                     <div class="relative bg-navy-light p-8 rounded-2xl border border-gold shadow-2xl">
@@ -301,7 +306,77 @@
         </div>
     </section>
 
-    <!-- 6. TRUST / WHY SITE VISIT -->
+    <!-- 6. NEW PROJECT SECTION -->
+    <section id="projects" class="py-20 bg-navy-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-bold tracking-wide uppercase text-sm">Our Portfolio</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 text-light">Built with Precision</h2>
+                <p class="text-lg text-muted mt-4">A glimpse into our recent engineer-led constructions in Karaikudi and Tamil Nadu.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Project 1: Modern Villa -->
+                <div class="group relative overflow-hidden rounded-xl border border-slate-800 cursor-pointer">
+                    <!-- Local Image: image_0d66b1.jpg -->
+                    <img 
+                        src="image_0d66b1.jpg" 
+                        onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80'"
+                        alt="Modern Villa Project" 
+                        class="w-full h-80 object-cover transition transform group-hover:scale-110 duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <div class="inline-block bg-gold text-navy text-xs font-bold px-2 py-1 rounded mb-2">Completed</div>
+                        <h4 class="text-xl font-bold text-white mb-1">Modern Villa Project</h4>
+                        <p class="text-sm text-gray-300">Karaikudi • 2,400 Sq.ft • G+1 Structure</p>
+                    </div>
+                </div>
+
+                <!-- Project 2: Luxury Residential -->
+                <div class="group relative overflow-hidden rounded-xl border border-slate-800 cursor-pointer">
+                    <!-- Local Image: image_0d71b3.jpg -->
+                    <img 
+                        src="image_0d71b3.jpg" 
+                        onerror="this.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'"
+                        alt="Luxury Residential" 
+                        class="w-full h-80 object-cover transition transform group-hover:scale-110 duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <div class="inline-block bg-gold text-navy text-xs font-bold px-2 py-1 rounded mb-2">Handed Over</div>
+                        <h4 class="text-xl font-bold text-white mb-1">Luxury Residence</h4>
+                        <p class="text-sm text-gray-300">Madurai • 3,200 Sq.ft • Premium Finish</p>
+                    </div>
+                </div>
+
+                <!-- Project 3: Commercial -->
+                <div class="group relative overflow-hidden rounded-xl border border-slate-800 cursor-pointer">
+                    <!-- Local Image: image_0dcfee.jpg -->
+                    <img 
+                        src="image_0dcfee.jpg" 
+                        onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'"
+                        alt="Commercial Project" 
+                        class="w-full h-80 object-cover transition transform group-hover:scale-110 duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <div class="inline-block bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded mb-2">Ongoing</div>
+                        <h4 class="text-xl font-bold text-white mb-1">Commercial Complex</h4>
+                        <p class="text-sm text-gray-300">Coimbatore • 5,000 Sq.ft • Structural Phase</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="https://www.instagram.com/srsbuilders_kkdi" target="_blank" class="inline-flex items-center text-gold font-bold hover:text-gold-hover underline decoration-2 underline-offset-4 transition text-lg">
+                    View More Projects on Instagram <i data-lucide="instagram" class="ml-2 w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TRUST / WHY SITE VISIT -->
     <section class="py-20 bg-navy-light">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
@@ -333,7 +408,7 @@
         </div>
     </section>
 
-    <!-- 7. PROOF -->
+    <!-- 8. PROOF -->
     <section id="reviews" class="py-20 bg-navy">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold text-light mb-12">Proof, Not Promises: 150+ Families Built With 100% Confidence</h2>
@@ -381,7 +456,7 @@
         </div>
     </section>
 
-    <!-- 8. POSITIONING (Comparison) -->
+    <!-- 9. POSITIONING (Comparison) -->
     <section class="py-20 bg-navy-light">
         <div class="max-w-4xl mx-auto px-4">
             <h2 class="text-3xl font-bold text-center mb-10 text-light">The SRS Engineer-Led Difference</h2>
@@ -418,7 +493,7 @@
         </div>
     </section>
 
-    <!-- 9. INTERACTIVE CALCULATOR -->
+    <!-- 10. INTERACTIVE CALCULATOR -->
     <section id="calculator" class="py-20 bg-navy text-light">
         <div class="max-w-3xl mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold mb-4 text-light">Quick Clarity Tool: Estimate Your Home’s Base Cost</h2>
@@ -465,7 +540,7 @@
         </div>
     </section>
 
-    <!-- 10. JOURNEY MAP -->
+    <!-- 11. JOURNEY MAP -->
     <section id="process" class="py-20 bg-navy-light">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center mb-16">
@@ -518,7 +593,7 @@
         </div>
     </section>
 
-    <!-- 11. FINAL CTA & FORM -->
+    <!-- 12. FINAL CTA & FORM -->
     <section id="consultation" class="py-24 bg-navy text-center relative overflow-hidden">
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/blueprint-dark.png')] opacity-10"></div>
         <div class="max-w-3xl mx-auto px-4 relative z-10">
@@ -554,13 +629,13 @@
         <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
             <div class="col-span-1 md:col-span-1">
                 <div class="flex items-center text-light font-bold text-xl mb-4">
-                    <!-- Footer Logo -->
-                     <img 
-                        src="image-removebg-preview (4).png" 
-                        alt="SRS" 
-                        class="h-8 w-auto mr-2 object-contain"
-                    >
-                    SRS <span class="text-gold ml-1">Builders</span>
+                    <!-- Footer Logo (Built with Code) -->
+                    <div class="flex items-center gap-2">
+                        <div class="h-6 w-6 border border-gold rounded flex items-center justify-center bg-navy-light">
+                            <span class="font-serif font-black text-gold text-xs">S</span>
+                        </div>
+                        <span class="font-serif font-bold text-lg text-gold tracking-tight">SRS <span class="text-light font-sans text-xs uppercase tracking-widest ml-1">Builders</span></span>
+                    </div>
                 </div>
                 <p>Engineer-led home construction offering fixed prices and absolute transparency.</p>
                 <div class="mt-4 flex space-x-4">
@@ -579,11 +654,12 @@
                 </ul>
             </div>
             <div>
-                <h5 class="text-light font-bold mb-4 uppercase tracking-wider">Contact</h5>
+                <h5 class="text-light font-bold mb-4 uppercase tracking-wider">Serving</h5>
                 <ul class="space-y-2">
-                    <li>support@srsbuilders.com</li>
+                    <li>Karaikudi & Trichy</li>
+                    <li>Madurai & Coimbatore</li>
+                    <li>Across Tamil Nadu</li>
                     <li>+91 98765 43210</li>
-                    <li>Karaikudi, Tamil Nadu</li>
                 </ul>
             </div>
             <div>
