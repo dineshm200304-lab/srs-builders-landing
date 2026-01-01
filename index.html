@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRS Builders | Engineer-Led Home Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        :root {
+            --color-navy: #0a192f; /* Deep Navy */
+            --color-gold: #d4af37; /* Gold/Bronze */
+            --color-gold-hover: #b8962e;
+            --color-text-light: #e6f1ff;
+            --color-text-muted: #a8b2d1;
+        }
+        .bg-navy { background-color: var(--color-navy); }
+        .bg-navy-light { background-color: #112240; }
+        .text-gold { color: var(--color-gold); }
+        .bg-gold { background-color: var(--color-gold); }
+        .hover\:bg-gold-hover:hover { background-color: var(--color-gold-hover); }
+        .border-gold { border-color: var(--color-gold); }
+        .text-light { color: var(--color-text-light); }
+        .text-muted { color: var(--color-text-muted); }
+
+        .hero-bg {
+            background-color: var(--color-navy);
+            background-image: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .check-list li { display: flex; align-items: start; margin-bottom: 0.75rem; }
+        .check-list svg { min-width: 1.25rem; margin-right: 0.75rem; margin-top: 0.25rem; color: var(--color-gold); }
+        
+        /* Smooth scroll padding for sticky nav */
+        html { scroll-padding-top: 80px; }
+
+        input, select {
+            background-color: #112240 !important;
+            border-color: #233554 !important;
+            color: var(--color-text-light) !important;
+        }
+        input:focus, select:focus {
+            border-color: var(--color-gold) !important;
+            ring-color: var(--color-gold) !important;
+        }
+        
+        /* Animation for Mobile Menu */
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-navy text-light">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-navy/95 backdrop-blur-sm border-b border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Section -->
+                <div class="flex items-center">
+                    <img 
+                        src="image-removebg-preview (4).png" 
+                        alt="SRS Builders Logo" 
+                        class="h-10 md:h-12 w-auto mr-3 object-contain"
+                    >
+                    <span class="font-bold text-lg md:text-xl tracking-tight text-light block">SRS <span class="text-gold">Builders</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#pain" class="text-muted hover:text-gold font-medium transition">Why Us</a>
+                    <a href="#process" class="text-muted hover:text-gold font-medium transition">Process</a>
+                    <a href="#calculator" class="text-muted hover:text-gold font-medium transition">Cost Calculator</a>
+                    <a href="#reviews" class="text-muted hover:text-gold font-medium transition">Reviews</a>
+                </div>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:block">
+                    <a href="#consultation" class="bg-gold hover:bg-gold-hover text-navy font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Book Consultation
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gold hover:text-white focus:outline-none p-2">
+                        <i data-lucide="menu" class="h-8 w-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy border-b border-slate-800 shadow-xl absolute w-full top-20 left-0 z-40">
+            <div class="px-4 pt-4 pb-6 space-y-4 flex flex-col">
+                <a href="#pain" class="text-muted hover:text-gold font-medium text-lg py-2 border-b border-slate-800" onclick="toggleMenu()">Why Us</a>
+                <a href="#process" class="text-muted hover:text-gold font-medium text-lg py-2 border-b border-slate-800" onclick="toggleMenu()">Process</a>
+                <a href="#calculator" class="text-muted hover:text-gold font-medium text-lg py-2 border-b border-slate-800" onclick="toggleMenu()">Cost Calculator</a>
+                <a href="#reviews" class="text-muted hover:text-gold font-medium text-lg py-2 border-b border-slate-800" onclick="toggleMenu()">Reviews</a>
+                <a href="#consultation" class="bg-gold hover:bg-gold-hover text-navy font-bold py-3 px-6 rounded-lg text-center mt-4 block" onclick="toggleMenu()">
+                    Book Consultation
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero-bg min-h-screen flex items-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 md:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-light space-y-8">
+                    <div class="inline-block bg-navy-light border border-gold rounded-full px-4 py-1 text-xs md:text-sm font-semibold text-gold mb-2">
+                        No Salespeople. Only Engineers.
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+                        Get 100% Certainty on Your Dream Home <span class="text-gold">Before You Spend a Single Rupee.</span>
+                    </h1>
+                    <p class="text-base md:text-lg text-muted leading-relaxed">
+                        We believe in a <strong>"No Sales First"</strong> approach. If you own land in Karaikudi or Tamil Nadu, get unbiased guidance from an expert engineer right on your site—before we ever discuss a contract.
+                    </p>
+                    
+                    <ul class="space-y-4 text-base md:text-lg font-medium text-light check-list">
+                        <li><i data-lucide="check-circle-2"></i> Fixed, Transparent Budget (No hidden costs)</li>
+                        <li><i data-lucide="check-circle-2"></i> Realistic Design Direction (Matched to your land)</li>
+                        <li><i data-lucide="check-circle-2"></i> Complete Legal Safety Check (Approvals, CMDA/DTCP)</li>
+                        <li><i data-lucide="check-circle-2"></i> Exact Project Timeline (When you get the keys)</li>
+                    </ul>
+
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                        <a href="#consultation" class="bg-gold hover:bg-gold-hover text-navy text-center font-bold py-4 px-8 rounded-lg text-lg shadow-lg transition duration-300">
+                            Book My Expert Engineer Visit
+                        </a>
+                        <p class="text-xs text-muted sm:hidden text-center mt-2">No credit card required. 100% Free.</p>
+                    </div>
+                </div>
+                
+                <!-- Visual Context (Mobile: Hidden to save scroll space, Tablet/Desktop: Visible) -->
+                <div class="hidden lg:block relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-gold to-navy-light rounded-2xl blur opacity-30"></div>
+                    <div class="relative bg-navy-light p-8 rounded-2xl border border-gold shadow-2xl">
+                        <div class="flex items-center justify-between mb-6 border-b border-slate-800 pb-4">
+                            <h3 class="text-light font-bold text-xl">The Possibility Report</h3>
+                            <span class="text-gold text-sm font-mono">STATUS: READY</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between text-muted text-sm">
+                                <span>Est. Budget Accuracy</span>
+                                <div class="w-32 bg-slate-800 rounded-full h-2"><div class="bg-gold w-full h-2 rounded-full"></div></div>
+                                <span class="text-gold">100%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-muted text-sm">
+                                <span>Legal Compliance</span>
+                                <div class="w-32 bg-slate-800 rounded-full h-2"><div class="bg-gold w-full h-2 rounded-full"></div></div>
+                                <span class="text-gold">Verified</span>
+                            </div>
+                            <div class="flex items-center justify-between text-muted text-sm">
+                                <span>Timeline Fixed</span>
+                                <div class="w-32 bg-slate-800 rounded-full h-2"><div class="bg-gold w-full h-2 rounded-full"></div></div>
+                                <span class="text-gold">Locked</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 bg-navy p-4 rounded border border-slate-800">
+                            <p class="text-muted text-xs uppercase tracking-wide mb-2">SRS Engineer Note:</p>
+                            <p class="text-light italic text-sm">"Site analysis confirms soil capacity for G+2 structure. Budget optimization possible by adjusting structural grid. Ready for client review."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2 & 3. PAIN & FRUSTRATION -->
+    <section id="pain" class="py-20 bg-navy">
+        <div class="max-w-4xl mx-auto px-4 text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-light mb-4">The Hidden Traps: Why You Feel Lost Planning Your Home</h2>
+            <p class="text-lg text-muted">Most builders send a salesperson to close a deal. We send an engineer to solve your problems.</p>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Pain 1 -->
+            <div class="bg-navy-light p-8 rounded-xl shadow-sm border border-slate-800 hover:border-gold transition">
+                <div class="w-12 h-12 bg-red-900/30 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="file-warning" class="text-red-500 w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-light mb-3">Conflicting Estimates</h3>
+                <p class="text-muted">Every builder quotes a different price. One says 20L, another says 35L. Who is telling the truth?</p>
+            </div>
+            <!-- Pain 2 -->
+            <div class="bg-navy-light p-8 rounded-xl shadow-sm border border-slate-800 hover:border-gold transition">
+                <div class="w-12 h-12 bg-orange-900/30 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="wallet" class="text-orange-500 w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-light mb-3">Budget Anxiety</h3>
+                <p class="text-muted">Online calculators are generic. You don't know if your current savings are truly enough for your specific vision.</p>
+            </div>
+            <!-- Pain 3 -->
+            <div class="bg-navy-light p-8 rounded-xl shadow-sm border border-slate-800 hover:border-gold transition">
+                <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="user-x" class="text-muted w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-light mb-3">The "Sales First" Trap</h3>
+                <p class="text-muted">Contractors push for a deposit before giving answers. We provide pure engineering guidance first, so you can decide with confidence.</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="#consultation" class="inline-flex items-center text-gold font-bold hover:text-gold-hover underline decoration-2 underline-offset-4 transition">
+                End the Confusion. Talk to an Engineer. <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 4. CORE DESIRE -->
+    <section class="py-16 bg-navy-light border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-light mb-8">Your True Goal is Simple: Confidence and Control.</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="flex items-start">
+                    <i data-lucide="check-square" class="text-gold w-6 h-6 mt-1 mr-4 flex-shrink-0"></i>
+                    <div>
+                        <h4 class="font-bold text-lg text-light">A Home That Matches Your Vision</h4>
+                        <p class="text-muted">Not a compromise based on generic templates.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <i data-lucide="check-square" class="text-gold w-6 h-6 mt-1 mr-4 flex-shrink-0"></i>
+                    <div>
+                        <h4 class="font-bold text-lg text-light">Total Cost Predictability</h4>
+                        <p class="text-muted">Zero hidden charges or "surprise" invoices later.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <i data-lucide="check-square" class="text-gold w-6 h-6 mt-1 mr-4 flex-shrink-0"></i>
+                    <div>
+                        <h4 class="font-bold text-lg text-light">Design Optimized for YOUR Land</h4>
+                        <p class="text-muted">Maximising space while respecting local building rules.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <i data-lucide="check-square" class="text-gold w-6 h-6 mt-1 mr-4 flex-shrink-0"></i>
+                    <div>
+                        <h4 class="font-bold text-lg text-light">Engineer, Not Salesperson</h4>
+                        <p class="text-muted">Work with a technical guide, not an adversary.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. THE SOLUTION -->
+    <section class="py-20 bg-navy text-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-bold tracking-wide uppercase text-sm">The Solution</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">The On-Site Consultation: Your Blueprint for Zero-Risk Homebuilding</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Deliverable 1 -->
+                <div class="bg-navy-light p-6 rounded-xl border border-slate-800 hover:border-gold transition">
+                    <i data-lucide="map" class="w-10 h-10 text-gold mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">The Possibility Report</h3>
+                    <p class="text-muted text-sm">Plot Analysis: What designs, floors, and features are truly possible on your specific land.</p>
+                </div>
+                 <!-- Deliverable 2 -->
+                 <div class="bg-navy-light p-6 rounded-xl border border-slate-800 hover:border-gold transition">
+                    <i data-lucide="pencil-ruler" class="w-10 h-10 text-gold mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">3D Concept Direction</h3>
+                    <p class="text-muted text-sm">Concrete layouts and visual direction. We stop the guessing and start visualizing.</p>
+                </div>
+                 <!-- Deliverable 3 -->
+                 <div class="bg-navy-light p-6 rounded-xl border border-slate-800 hover:border-gold transition">
+                    <i data-lucide="calculator" class="w-10 h-10 text-gold mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Item-by-Item Cost Clarity</h3>
+                    <p class="text-muted text-sm">A detailed, transparent estimate based on market rates and your finish choices.</p>
+                </div>
+                 <!-- Deliverable 4 -->
+                 <div class="bg-navy-light p-6 rounded-xl border border-slate-800 hover:border-gold transition">
+                    <i data-lucide="shield-check" class="w-10 h-10 text-gold mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Legal Safety Check</h3>
+                    <p class="text-muted text-sm">Full review of approvals, setbacks, and compliance to ensure your investment is safe.</p>
+                </div>
+                 <!-- Deliverable 5 -->
+                 <div class="bg-navy-light p-6 rounded-xl border border-slate-800 hover:border-gold transition">
+                    <i data-lucide="calendar-clock" class="w-10 h-10 text-gold mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Fixed Timeline Roadmap</h3>
+                    <p class="text-muted text-sm">A clear, committed schedule for foundation, structure, and key handover.</p>
+                </div>
+                <!-- CTA Card -->
+                <div class="bg-gold p-6 rounded-xl flex flex-col justify-center items-center text-center transform hover:scale-105 transition duration-300 cursor-pointer" onclick="document.getElementById('consultation').scrollIntoView()">
+                    <h3 class="text-xl font-bold mb-2 text-navy">This Clarity is Free.</h3>
+                    <p class="text-navy/90 text-sm mb-4">Book your session today.</p>
+                    <div class="bg-navy text-gold rounded-full p-2">
+                        <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TRUST / WHY SITE VISIT -->
+    <section class="py-20 bg-navy-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-light">Why is an On-Site Visit Non-Negotiable?</h2>
+                <p class="text-muted mt-4">You cannot build a home over WhatsApp. That's why our expert visits you personally.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Before -->
+                <div class="bg-red-900/20 p-8 md:rounded-l-xl border-l-4 border-red-500">
+                    <h3 class="text-xl font-bold text-red-500 mb-6 flex items-center"><i data-lucide="x-circle" class="mr-2"></i> The Sales Approach</h3>
+                    <ul class="space-y-4 text-muted">
+                        <li class="flex items-start"><span class="mr-2 text-red-500">❌</span> Salespeople who don't understand soil or structural load.</li>
+                        <li class="flex items-start"><span class="mr-2 text-red-500">❌</span> Vague estimates just to "book" the project.</li>
+                        <li class="flex items-start"><span class="mr-2 text-red-500">❌</span> High risk of technical errors and ballooning costs later.</li>
+                    </ul>
+                </div>
+                <!-- After -->
+                <div class="bg-gold/20 p-8 md:rounded-r-xl border-l-4 border-gold shadow-lg transform md:-translate-x-4 md:-translate-y-4 relative z-10">
+                    <div class="absolute top-0 right-0 bg-gold text-navy text-xs font-bold px-3 py-1 rounded-bl-lg uppercase">The SRS Way</div>
+                    <h3 class="text-xl font-bold text-gold mb-6 flex items-center"><i data-lucide="check-circle-2" class="mr-2"></i> Expert Engineering Guidance</h3>
+                    <ul class="space-y-4 text-light">
+                        <li class="flex items-start"><span class="mr-2 text-gold font-bold">✓</span> <span class="font-semibold mr-1">Technical Expertise:</span> We analyze soil, slope, and structure on day one.</li>
+                        <li class="flex items-start"><span class="mr-2 text-gold font-bold">✓</span> <span class="font-semibold mr-1">Unbiased Advice:</span> We guide you on what is possible, not just what sells.</li>
+                        <li class="flex items-start"><span class="mr-2 text-gold font-bold">✓</span> <span class="font-semibold mr-1">Pinpoint Accuracy:</span> A fixed budget based on engineering facts.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PROOF -->
+    <section id="reviews" class="py-20 bg-navy">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-light mb-12">Proof, Not Promises: 150+ Families Built With 100% Confidence</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-navy-light p-6 rounded-xl shadow-sm border border-slate-800 text-left">
+                    <div class="flex items-center mb-4">
+                        <div class="h-12 w-12 bg-slate-700 rounded-full mr-4 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="object-cover w-full h-full">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-light">Rajesh K.</h4>
+                            <div class="text-gold flex text-xs"><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i></div>
+                        </div>
+                    </div>
+                    <p class="text-muted text-sm">"I spoke to 5 builders in Karaikudi. Only SRS gave me a fixed price BEFORE I paid an advance. The engineering insight saved me lakhs."</p>
+                </div>
+                 <!-- Testimonial 2 -->
+                 <div class="bg-navy-light p-6 rounded-xl shadow-sm border border-slate-800 text-left">
+                    <div class="flex items-center mb-4">
+                        <div class="h-12 w-12 bg-slate-700 rounded-full mr-4 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="object-cover w-full h-full">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-light">Priya & Sundar</h4>
+                            <div class="text-gold flex text-xs"><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i></div>
+                        </div>
+                    </div>
+                    <p class="text-muted text-sm">"No sales talk. Just straight engineering. They pointed out a legal setback issue that other contractors missed completely."</p>
+                </div>
+                 <!-- Testimonial 3 -->
+                 <div class="bg-navy-light p-6 rounded-xl shadow-sm border border-slate-800 text-left">
+                    <div class="flex items-center mb-4">
+                        <div class="h-12 w-12 bg-slate-700 rounded-full mr-4 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Client" class="object-cover w-full h-full">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-light">Anand M.</h4>
+                            <div class="text-gold flex text-xs"><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i><i data-lucide="star" class="fill-current w-3"></i></div>
+                        </div>
+                    </div>
+                    <p class="text-muted text-sm">"Delivered exactly on the date promised. The transparency of daily progress updates is a game changer."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. POSITIONING (Comparison) -->
+    <section class="py-20 bg-navy-light">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-10 text-light">The SRS Engineer-Led Difference</h2>
+            
+            <!-- Added overflow-x-auto for mobile table scrolling -->
+            <div class="overflow-hidden border border-slate-800 rounded-2xl shadow-xl overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-800">
+                    <thead class="bg-navy text-light">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 text-left text-sm font-bold uppercase tracking-wider w-1/2 min-w-[200px]">Our Guidance-First Approach</th>
+                            <th scope="col" class="px-6 py-4 text-left text-sm font-bold uppercase tracking-wider w-1/2 bg-slate-900 text-muted min-w-[200px]">The Typical "Sales First" Trap</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-navy-light divide-y divide-slate-800">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-light flex items-center"><i data-lucide="check" class="text-gold mr-2 w-5 flex-shrink-0"></i> Engineer-Led Consultation</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-muted bg-navy"><span class="flex items-center"><i data-lucide="x" class="text-red-500 mr-2 w-5 flex-shrink-0"></i> Salesman Pressure & Vague Quotes</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-light flex items-center"><i data-lucide="check" class="text-gold mr-2 w-5 flex-shrink-0"></i> 100% Transparent, Fixed Pricing</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-muted bg-navy"><span class="flex items-center"><i data-lucide="x" class="text-red-500 mr-2 w-5 flex-shrink-0"></i> Constant Fear of Hidden Costs</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-light flex items-center"><i data-lucide="check" class="text-gold mr-2 w-5 flex-shrink-0"></i> Committed Timeline</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-muted bg-navy"><span class="flex items-center"><i data-lucide="x" class="text-red-500 mr-2 w-5 flex-shrink-0"></i> Unreliable Deadlines & Delays</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-light flex items-center"><i data-lucide="check" class="text-gold mr-2 w-5 flex-shrink-0"></i> Guidance & Education First</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-muted bg-navy"><span class="flex items-center"><i data-lucide="x" class="text-red-500 mr-2 w-5 flex-shrink-0"></i> Sales Targets Over Truth</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. INTERACTIVE CALCULATOR -->
+    <section id="calculator" class="py-20 bg-navy text-light">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4 text-light">Quick Clarity Tool: Estimate Your Home’s Base Cost</h2>
+            <p class="text-muted mb-10">Get a rough estimate in 30 seconds. (Note: This is a baseline. Your Consultation refines this to 100% accuracy).</p>
+            
+            <div class="bg-navy-light text-light rounded-2xl p-8 shadow-2xl max-w-xl mx-auto border border-slate-800">
+                <div class="space-y-6 text-left">
+                    <div>
+                        <label class="block text-sm font-bold text-muted mb-2">Plot Size (Sq. Ft)</label>
+                        <input type="number" id="plotSize" placeholder="e.g. 1200" class="w-full px-4 py-3 rounded outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-muted mb-2">Number of Floors</label>
+                        <select id="floors" class="w-full px-4 py-3 rounded outline-none transition">
+                            <option value="1">Ground Floor Only</option>
+                            <option value="2">Ground + 1</option>
+                            <option value="3">Ground + 2</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-muted mb-2">Construction Type</label>
+                        <select id="quality" class="w-full px-4 py-3 rounded outline-none transition">
+                            <option value="2000">Standard (Essential)</option>
+                            <option value="2500">Premium (Most Popular)</option>
+                            <option value="3200">Luxury (High End)</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="calculateCost()" class="w-full bg-gold hover:bg-gold-hover text-navy font-bold py-4 rounded-lg transition duration-300">
+                        Calculate Estimated Cost
+                    </button>
+
+                    <!-- Result Area (Hidden Initially) -->
+                    <div id="resultArea" class="hidden mt-6 p-4 bg-navy border border-gold rounded-lg text-center animate-fade-in">
+                        <p class="text-sm text-muted uppercase tracking-wide font-semibold">Estimated Project Cost</p>
+                        <p class="text-3xl font-extrabold text-gold my-2">₹<span id="costOutput">0</span></p>
+                        <p class="text-xs text-muted mb-4">Based on built-up area estimation.</p>
+                        <a href="#consultation" class="block w-full bg-gold text-navy font-bold py-2 rounded hover:bg-gold-hover transition">
+                            Get Exact Fixed Quote Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. JOURNEY MAP -->
+    <section id="process" class="py-20 bg-navy-light">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-light">The 5 Steps to Building With Zero Stress</h2>
+            </div>
+            
+            <div class="relative">
+                <!-- Connector Line (Desktop Horizontal) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-slate-800 -translate-y-1/2 z-0"></div>
+                <!-- Connector Line (Mobile Vertical) -->
+                <div class="md:hidden absolute top-0 bottom-0 left-1/2 w-1 bg-slate-800 -translate-x-1/2 z-0 h-full"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="bg-navy p-4 text-center rounded-xl border border-slate-800">
+                        <div class="w-12 h-12 bg-gold text-navy rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg border-4 border-navy-light relative z-20">1</div>
+                        <h4 class="font-bold text-light mb-2">Consultation</h4>
+                        <p class="text-sm text-muted">Site visit & feasibility check.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-navy p-4 text-center rounded-xl border border-slate-800">
+                        <div class="w-12 h-12 bg-slate-800 text-muted rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg border-4 border-navy-light relative z-20">2</div>
+                        <h4 class="font-bold text-light mb-2">Design</h4>
+                        <p class="text-sm text-muted">Blueprints & 3D concepts.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-navy p-4 text-center rounded-xl border border-slate-800">
+                        <div class="w-12 h-12 bg-slate-800 text-muted rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg border-4 border-navy-light relative z-20">3</div>
+                        <h4 class="font-bold text-light mb-2">Fixed Quote</h4>
+                        <p class="text-sm text-muted">Transparent, final budget.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="bg-navy p-4 text-center rounded-xl border border-slate-800">
+                        <div class="w-12 h-12 bg-slate-800 text-muted rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg border-4 border-navy-light relative z-20">4</div>
+                        <h4 class="font-bold text-light mb-2">Build</h4>
+                        <p class="text-sm text-muted">Updates via daily logs.</p>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="bg-navy p-4 text-center rounded-xl border border-slate-800">
+                        <div class="w-12 h-12 bg-gold text-navy rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg border-4 border-navy-light relative z-20">5</div>
+                        <h4 class="font-bold text-light mb-2">Handover</h4>
+                        <p class="text-sm text-muted">Keys delivered on time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#consultation" class="text-gold font-semibold hover:underline transition">Let's Start with Step 1: Book Your Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FINAL CTA & FORM -->
+    <section id="consultation" class="py-24 bg-navy text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/blueprint-dark.png')] opacity-10"></div>
+        <div class="max-w-3xl mx-auto px-4 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-light mb-6">Stop Planning. Start Building. <span class="text-gold">(With Certainty)</span></h2>
+            <p class="text-xl text-muted mb-10">Your land is your greatest asset. Don't risk it on vague quotes. Claim your Free On-Site Consultation with a lead engineer today.</p>
+            
+            <div class="bg-navy-light p-8 rounded-2xl shadow-2xl max-w-lg mx-auto text-left border border-slate-800">
+                <h3 class="text-2xl font-bold text-light mb-6 text-center">Secure My Slot</h3>
+                <form onsubmit="event.preventDefault(); alert('Thanks! Our engineer will call you within 2 hours to schedule the visit.');">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-muted mb-1">Name</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded outline-none">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-muted mb-1">Phone Number</label>
+                        <input type="tel" required class="w-full px-4 py-3 rounded outline-none">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-muted mb-1">Property Location</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded outline-none">
+                    </div>
+                    <button type="submit" class="w-full bg-gold hover:bg-gold-hover text-navy font-bold py-4 rounded-lg text-lg shadow-lg transition duration-300">
+                        Book Free Consultation
+                    </button>
+                    <p class="text-xs text-center text-muted mt-4"><i data-lucide="lock" class="w-3 h-3 inline mr-1"></i> Your details are private. No spam.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-muted py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center text-light font-bold text-xl mb-4">
+                    <!-- Footer Logo -->
+                     <img 
+                        src="image-removebg-preview (4).png" 
+                        alt="SRS" 
+                        class="h-8 w-auto mr-2 object-contain"
+                    >
+                    SRS <span class="text-gold ml-1">Builders</span>
+                </div>
+                <p>Engineer-led home construction offering fixed prices and absolute transparency.</p>
+                <div class="mt-4 flex space-x-4">
+                     <!-- Instagram Link -->
+                     <a href="https://www.instagram.com/srsbuilders_kkdi" target="_blank" class="text-muted hover:text-gold transition">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-light font-bold mb-4 uppercase tracking-wider">Trust Indicators</h5>
+                <ul class="space-y-2">
+                    <li class="flex items-center"><i data-lucide="shield" class="w-4 h-4 mr-2 text-gold"></i> CMDA Approved Process</li>
+                    <li class="flex items-center"><i data-lucide="award" class="w-4 h-4 mr-2 text-gold"></i> 15+ Years Experience</li>
+                    <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-gold"></i> 150+ Homes Delivered</li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-light font-bold mb-4 uppercase tracking-wider">Contact</h5>
+                <ul class="space-y-2">
+                    <li>support@srsbuilders.com</li>
+                    <li>+91 98765 43210</li>
+                    <li>Karaikudi, Tamil Nadu</li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-light font-bold mb-4 uppercase tracking-wider">Legal</h5>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-light transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-light transition">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-slate-900 text-center text-xs">
+            &copy; 2024 SRS Builders Engineering Pvt Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Logic for Cost Estimator
+        function calculateCost() {
+            const plotSize = parseFloat(document.getElementById('plotSize').value);
+            const floors = parseFloat(document.getElementById('floors').value);
+            const qualityRate = parseFloat(document.getElementById('quality').value);
+            const resultArea = document.getElementById('resultArea');
+            const costOutput = document.getElementById('costOutput');
+
+            if (!plotSize || plotSize <= 0) {
+                alert("Please enter a valid plot size.");
+                return;
+            }
+
+            // Simple Calculation Logic
+            const builtUpArea = (plotSize * 0.8) * floors;
+            const totalCost = builtUpArea * qualityRate;
+            let formattedCost = totalCost.toLocaleString('en-IN');
+
+            costOutput.innerText = formattedCost;
+            resultArea.classList.remove('hidden');
+        }
+
+        // Mobile Menu Toggle Logic
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // Event listener for the button
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMenu);
+    </script>
+</body>
+</html>
